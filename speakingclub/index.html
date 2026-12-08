@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru" class="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Speaking Club — английский в Риге</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
+<style>
+
+  :root{
+    --ink:#14163a; --blue:#3b46e0; --violet:#7b3fe4; --cream:#fbf7f0; --paper:#ffffff;
+    --yellow:#ffd23f; --green:#8fd36b; --sky:#8ea6ff; --red:#c8312b; --muted:#5d6080;
+    --line:#e7e1d6; --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:17px}
+  h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s, box-shadow .15s;cursor:pointer;border:0}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:var(--blue);color:#fff;box-shadow:0 8px 0 var(--ink)}
+  .btn-main:hover{box-shadow:0 10px 0 var(--ink)}
+  .btn-ghost{background:transparent;border:2px solid var(--ink)}
+  .tag{display:inline-block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--violet)}
+  section{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(32px,4.4vw,52px);max-width:720px}
+  .sec-head p{max-width:380px;color:var(--muted)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:18px}
+  .logo svg{width:38px;height:38px}
+  .nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+  .nav ul a:hover{color:var(--blue)}
+  .nav .btn{padding:11px 20px;font-size:14px;box-shadow:0 5px 0 var(--ink)}
+
+  /* hero */
+  .hero{padding:72px 0 90px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(42px,6.4vw,84px)}
+  .hero h1 .hl{background:var(--yellow);padding:0 .15em;border-radius:10px;display:inline-block;transform:rotate(-1.5deg)}
+  .hero h1 .bl{color:var(--blue)}
+  .hero p.lead{font-size:20px;color:var(--muted);margin:26px 0 34px;max-width:540px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .facts{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+  .facts div{font-weight:600;color:var(--muted);font-size:14px}
+  .facts b{display:block;font-family:Unbounded;font-size:26px;color:var(--ink)}
+  .hero-art{position:relative;aspect-ratio:1/1.08}
+  .photo{position:absolute;border-radius:var(--r);background:repeating-linear-gradient(135deg,#ece6db 0 14px,#f4efe6 14px 28px);border:2px solid var(--ink);display:flex;align-items:flex-end;padding:14px;font-size:13px;font-weight:600;color:var(--muted);overflow:hidden}
+  .photo.p1{inset:0 16% 22% 0;transform:rotate(-2deg)}
+  .photo.p2{width:52%;height:44%;right:0;bottom:0;transform:rotate(3deg);background:repeating-linear-gradient(135deg,#e3e6ff 0 14px,#eef0ff 14px 28px)}
+  .sticker{position:absolute;top:6%;right:2%;width:150px;height:150px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;text-align:center;font-family:Unbounded;font-weight:700;font-size:17px;line-height:1.15;transform:rotate(12deg);box-shadow:0 6px 0 var(--ink);padding:16px}
+  .sticker small{display:block;font-family:Manrope;font-weight:600;font-size:12px;opacity:.85;margin-top:4px}
+  .bubble{position:absolute;left:-4%;bottom:6%;background:var(--paper);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:12px 18px;font-weight:800;font-size:18px;box-shadow:0 5px 0 var(--ink)}
+
+  /* marquee */
+  .strip{background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .strip .row{display:inline-block;animation:run 32s linear infinite;font-family:Unbounded;font-size:20px}
+  .strip span{margin:0 28px}
+  .strip i{font-style:normal;color:var(--yellow)}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* groups */
+  .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .g{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:26px 24px 24px;display:flex;flex-direction:column;min-height:330px;transition:transform .2s}
+  .g:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .g .age{display:inline-block;align-self:flex-start;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid var(--ink);margin-bottom:22px}
+  .g h3{font-size:24px;margin-bottom:12px}
+  .g p{color:var(--muted);font-size:15px;flex:1}
+  .g .more{margin-top:18px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding-top:14px}
+  .g.kids6 .age{background:#ffd9d6}
+  .g.kids .age{background:var(--sky)}
+  .g.teens .age{background:var(--yellow)}
+  .g.adults .age{background:var(--green)}
+  .ielts{margin-top:18px;background:var(--blue);color:#fff;border-radius:var(--r);padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:2px solid var(--ink)}
+  .ielts h3{font-size:28px}
+  .ielts p{opacity:.85;max-width:560px;margin-top:6px}
+  .ielts .price{font-family:Unbounded;font-size:34px}
+  .ielts .price small{font-size:15px;opacity:.8}
+
+  /* approach */
+  .approach{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .vs{display:grid;gap:14px}
+  .vs-row{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:10px}
+  .vs-row .no,.vs-row .yes{padding:16px 18px;border-radius:16px;font-weight:600;font-size:15px}
+  .vs-row .no{background:#f3f0ea;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(200,49,43,.55)}
+  .vs-row .yes{background:#eceeff;border:2px solid var(--blue)}
+  .vs-row .arr{text-align:center;font-weight:800;color:var(--violet);font-size:20px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .feat div{border:2px solid var(--ink);border-radius:18px;padding:20px}
+  .feat b{font-family:Unbounded;font-size:30px;display:block;color:var(--blue)}
+  .feat span{font-size:14px;color:var(--muted);font-weight:600}
+  .ap-text p{color:var(--muted);margin:20px 0}
+
+  /* intensive */
+  .intensive{display:grid;grid-template-columns:1.2fr 1fr;border:2px solid var(--ink);border-radius:28px;overflow:hidden;background:#f6f0e2}
+  .int-l{padding:46px}
+  .int-l h2{font-size:clamp(30px,4vw,46px);margin:12px 0 18px}
+  .chip{display:inline-block;background:var(--green);border:2px solid var(--ink);padding:10px 18px;border-radius:14px;font-family:Unbounded;font-weight:500;font-size:18px;margin-bottom:22px}
+  .int-l ul{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+  .int-l li{padding-left:30px;position:relative;font-weight:600}
+  .int-l li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+  .int-r{background:var(--ink);color:var(--cream);padding:46px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative}
+  .int-r .big{font-family:Unbounded;font-size:96px;line-height:1;color:var(--yellow)}
+  .int-r p{opacity:.8}
+
+  /* prices */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pc{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:30px}
+  .pc.hot{background:var(--violet);color:#fff;transform:translateY(-10px);box-shadow:0 10px 0 var(--ink)}
+  .pc h3{font-size:20px;margin-bottom:6px}
+  .pc .sum{font-family:Unbounded;font-size:52px;margin:18px 0 4px}
+  .pc .sum small{font-size:16px;font-family:Manrope;font-weight:600;opacity:.75}
+  .pc ul{list-style:none;margin:20px 0 26px;display:grid;gap:9px;font-size:15px}
+  .pc li:before{content:"— ";opacity:.5}
+  .pc .btn{width:100%;justify-content:center}
+  .pc.hot .btn{background:var(--yellow);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+  .note{text-align:center;margin-top:30px;font-weight:800;color:var(--blue)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .st{border-top:3px solid var(--ink);padding-top:22px}
+  .st:before{counter-increment:s;content:"0" counter(s);font-family:Unbounded;font-size:56px;color:var(--blue);display:block;margin-bottom:12px}
+  .st h3{font-size:22px;margin-bottom:8px}
+  .st p{color:var(--muted)}
+
+  /* teacher */
+  .teacher{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .t-photo{aspect-ratio:4/5;border-radius:50% 50% var(--r) var(--r);border:2px solid var(--ink);background:repeating-linear-gradient(135deg,#ece6db 0 14px,#f4efe6 14px 28px);display:flex;align-items:flex-end;justify-content:center;padding:20px;color:var(--muted);font-weight:600;font-size:14px}
+  .teacher h2{font-size:clamp(32px,4vw,48px);margin:12px 0 20px}
+  .teacher p{color:var(--muted);margin-bottom:14px;max-width:560px}
+  .ph{background:#fff3c4;padding:1px 6px;border-radius:6px;color:var(--ink)}
+
+  /* faq */
+  .faq{max-width:860px}
+  details{border-bottom:2px solid var(--ink);padding:22px 0}
+  summary{list-style:none;cursor:pointer;font-family:Unbounded;font-weight:500;font-size:20px;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:28px;line-height:1;transition:transform .2s;color:var(--blue)}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:14px;max-width:720px}
+
+  /* cta */
+  .cta{background:var(--blue);color:#fff;border-radius:32px;padding:70px 50px;text-align:center;position:relative;overflow:hidden;border:2px solid var(--ink)}
+  .cta h2{font-size:clamp(34px,5vw,64px);max-width:860px;margin:0 auto 20px}
+  .cta p{opacity:.85;font-size:19px;margin-bottom:34px}
+  .cta .btn-main{background:var(--yellow);color:var(--ink)}
+  .cta:before,.cta:after{content:"";position:absolute;border-radius:50%;border:2px dashed rgba(255,255,255,.3)}
+  .cta:before{width:340px;height:340px;left:-120px;top:-140px}
+  .cta:after{width:260px;height:260px;right:-80px;bottom:-120px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about h2{font-size:clamp(32px,4.4vw,52px);margin:12px 0 22px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about .quote{font-family:Unbounded;font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);border-left:4px solid var(--yellow);padding-left:18px;margin:26px 0}
+  .values{display:grid;gap:14px}
+  .val{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:20px}
+  .val .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:26px;border:2px solid var(--ink)}
+  .val h3{font-size:18px;margin-bottom:4px}
+  .val p{color:var(--muted);font-size:15px}
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+  .numbers div{padding:26px;border-right:2px solid var(--ink)}
+  .numbers div:last-child{border-right:0}
+  .numbers b{font-family:Unbounded;font-size:38px;display:block;color:var(--blue)}
+  .numbers span{font-size:14px;color:var(--muted);font-weight:600}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gallery .photo{position:relative;inset:auto;transform:none}
+  .gallery .w2{grid-column:span 2}
+  .gallery .h2{grid-row:span 2}
+  .events{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .events span{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+
+  /* schedule */
+  .sched{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;font-size:15px}
+  .sched th,.sched td{padding:16px 18px;text-align:left;border-bottom:1.5px solid var(--line)}
+  .sched th{background:var(--ink);color:var(--cream);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .sched tr:last-child td{border-bottom:0}
+  .sched .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1.5px solid var(--ink)}
+  .sched .free{color:#2d8a3e;font-weight:800}
+  .sched-wrap{overflow-x:auto}
+
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rv{background:var(--paper);border:2px dashed var(--muted);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;min-height:240px}
+  .rv .stars{color:var(--yellow);font-size:20px;letter-spacing:2px;-webkit-text-stroke:1px var(--ink)}
+  .rv p{color:var(--muted);flex:1}
+  .rv .who{display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px}
+  .rv .av{width:42px;height:42px;border-radius:50%;background:#ece6db;border:2px solid var(--ink)}
+
+  /* map + form */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .map{border:2px solid var(--ink);border-radius:var(--r);min-height:380px;background:
+    linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+    linear-gradient(0deg,transparent 30%,#fff 30% 34%,transparent 34%),
+    linear-gradient(20deg,transparent 60%,#fff 60% 63%,transparent 63%),
+    #dfe7d6;position:relative;display:grid;place-items:center}
+  .map .pin{background:var(--blue);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 5px 0 var(--ink);border:2px solid var(--ink)}
+  .form{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:32px}
+  .form h3{font-size:26px;margin-bottom:6px}
+  .form label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+  .form input,.form select{width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;font:inherit;background:var(--cream)}
+  .form .btn{width:100%;justify-content:center;margin-top:22px}
+  .form small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
+  .form .sent{display:none;margin-top:16px;font-weight:800;color:#2d8a3e}
+
+  /* lang + float */
+  .lang{display:flex;gap:4px;font-weight:800;font-size:13px}
+  .lang a{padding:6px 9px;border-radius:8px}
+  .lang a.on{background:var(--ink);color:var(--cream)}
+  .float{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;flex-direction:column;gap:10px}
+  .float a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:24px;transition:transform .15s}
+  .float a:hover{transform:translateY(-3px)}
+  .float .wa{background:#25d366}
+  .float .ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}
+
+  @media (max-width:980px){
+    .about,.contact{grid-template-columns:1fr}
+    .numbers{grid-template-columns:1fr 1fr}
+    .numbers div:nth-child(2){border-right:0}
+    .numbers div:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+    .gallery{grid-template-columns:1fr 1fr}
+    .reviews{grid-template-columns:1fr}
+  }
+
+  footer{padding:56px 0 40px}
+  .f-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:start}
+  footer .col b{display:block;margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  footer .col a:hover{color:var(--blue)}
+  .copy{margin-top:40px;font-size:13px;color:var(--muted)}
+
+  @media (max-width:980px){
+    .hero-grid,.ap-grid,.intensive,.teacher{grid-template-columns:1fr}
+    .groups{grid-template-columns:1fr 1fr}
+    .prices,.steps{grid-template-columns:1fr}
+    .pc.hot{transform:none}
+    .nav ul{display:none}
+    .hero-art{max-width:460px}
+  }
+  @media (max-width:560px){
+    .groups{grid-template-columns:1fr}
+    .feat{grid-template-columns:1fr}
+    .int-l,.int-r{padding:30px}
+    .cta{padding:50px 24px}
+    section{padding:70px 0}
+    .vs-row{grid-template-columns:1fr;}
+    .vs-row .arr{transform:rotate(90deg)}
+  }
+
+  .l-lv,.l-en{display:none}
+  html.lv .l-ru,html.en .l-ru{display:none}
+  html.lv .l-lv,html.en .l-en{display:inline}
+  .lang button{font:inherit;font-weight:800;font-size:13px;padding:6px 9px;border-radius:8px;border:0;background:none;cursor:pointer;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:var(--cream)}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .ig-btn{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)!important;color:#fff!important}
+  .wa-btn{background:#25d366!important;color:var(--ink)!important}
+  .contact .form p{margin:0}
+  .sched td.note{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 4 L27 15 L20 26 L13 15 Z" fill="#7b3fe4"/>
+        <path d="M20 4 L27 15 L20 15 Z" fill="#3b46e0"/>
+        <path d="M4 26 Q12 22 20 28 Q28 22 36 26 L36 33 Q28 29 20 35 Q12 29 4 33 Z" fill="#14163a"/>
+      </svg>
+      Speaking Club
+    </a>
+    <ul>
+      <li><a href="#about"><span class="l-ru">О нас</span><span class="l-lv">Par mums</span><span class="l-en">About</span></a></li>
+      <li><a href="#groups"><span class="l-ru">Группы</span><span class="l-lv">Grupas</span><span class="l-en">Groups</span></a></li>
+      <li><a href="#prices"><span class="l-ru">Цены</span><span class="l-lv">Cenas</span><span class="l-en">Prices</span></a></li>
+      <li><a href="#schedule"><span class="l-ru">Расписание</span><span class="l-lv">Grafiks</span><span class="l-en">Schedule</span></a></li>
+      <li><a href="#faq"><span class="l-ru">Вопросы</span><span class="l-lv">Jautājumi</span><span class="l-en">FAQ</span></a></li>
+      <li><a href="#contacts"><span class="l-ru">Контакты</span><span class="l-lv">Kontakti</span><span class="l-en">Contacts</span></a></li>
+    </ul>
+    <div class="lang" id="lang"><button data-l="ru" class="on">RU</button><button data-l="lv">LV</button><button data-l="en">EN</button></div>
+    <a class="btn btn-main" href="#contacts"><span class="l-ru">Записаться</span><span class="l-lv">Pieteikties</span><span class="l-en">Sign up</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag"><span class="l-ru">Офлайн-школа английского · Рига, центр</span><span class="l-lv">Angļu valodas skola klātienē · Rīga, centrs</span><span class="l-en">In-person English school · Riga, centre</span></span>
+        <h1 style="margin-top:18px"><span class="l-ru">Английский, <br>на котором <span class="hl">говорят</span>, <br><span class="bl">а не зубрят</span></span><span class="l-lv">Angļu valoda, <br>kurā <span class="hl">runā</span>, <br><span class="bl">nevis kaļ no galvas</span></span><span class="l-en">English <br>you actually <span class="hl">speak</span>, <br><span class="bl">not cram</span></span></h1>
+        <p class="lead"><span class="l-ru">Живые занятия в маленьких группах для детей, подростков и взрослых. Игры, обсуждения и разговорная практика с первого урока.</span><span class="l-lv">Dzīvas nodarbības mazās grupās bērniem, pusaudžiem un pieaugušajiem. Spēles, diskusijas un sarunvalodas prakse jau no pirmās nodarbības.</span><span class="l-en">Live lessons in small groups for kids, teens and adults. Games, discussions and speaking practice from the very first lesson.</span></p>
+        <div class="hero-ctas">
+          <a class="btn btn-main" href="#contacts"><span class="l-ru">Записаться на пробное →</span><span class="l-lv">Pieteikties izmēģinājumam →</span><span class="l-en">Book a free trial →</span></a>
+          <a class="btn btn-ghost" href="#groups"><span class="l-ru">Выбрать группу</span><span class="l-lv">Izvēlēties grupu</span><span class="l-en">Choose a group</span></a>
+        </div>
+        <div class="facts">
+          <div><b><span class="l-ru">до 8</span><span class="l-lv">līdz 8</span><span class="l-en">up to 8</span></b><span class="l-ru">человек в группе</span><span class="l-lv">cilvēki grupā</span><span class="l-en">students per group</span></div>
+          <div><b>2×</b><span class="l-ru">в неделю по часу</span><span class="l-lv">nedēļā pa stundai</span><span class="l-en">a week, one hour each</span></div>
+          <div><b>6+</b><span class="l-ru">лет — от детей до взрослых</span><span class="l-lv">gadi — no bērniem līdz pieaugušajiem</span><span class="l-en">years — kids to adults</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="photo p1">[ <span class="l-ru">фото: подростковая группа</span><span class="l-lv">foto: pusaudžu grupa</span><span class="l-en">photo: teens group</span> ]</div>
+        <div class="photo p2">[ <span class="l-ru">фото: занятие взрослых</span><span class="l-lv">foto: pieaugušo nodarbība</span><span class="l-en">photo: adults lesson</span> ]</div>
+        <div class="sticker"><div><span class="l-ru">2 занятия бесплатно</span><span class="l-lv">2 nodarbības bez maksas</span><span class="l-en">2 lessons free</span><small><span class="l-ru">для новых учеников</span><span class="l-lv">jauniem skolēniem</span><span class="l-en">for new students</span></small></div></div>
+        <div class="bubble">Let's speak English! 💬</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="row">
+      <span>Kids <i>✦</i></span><span>Teens <i>✦</i></span><span>Adults <i>✦</i></span><span>IELTS <i>✦</i></span><span>Speaking <i>✦</i></span><span>Games <i>✦</i></span><span>Riga <i>✦</i></span>
+      <span>Kids <i>✦</i></span><span>Teens <i>✦</i></span><span>Adults <i>✦</i></span><span>IELTS <i>✦</i></span><span>Speaking <i>✦</i></span><span>Games <i>✦</i></span><span>Riga <i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <span class="tag"><span class="l-ru">О нас</span><span class="l-lv">Par mums</span><span class="l-en">About us</span></span>
+          <h2><span class="l-ru">Мы — клуб, а не очередные курсы</span><span class="l-lv">Mēs esam klubs, nevis kārtējie kursi</span><span class="l-en">We're a club, not just another course</span></h2>
+          <p><span class="l-ru">Speaking Club появился из простой мысли: многие годами учат английский в школе и в приложениях, но так и не начинают на нём говорить. Мы сделали место, где разговор — главное, а не бонус в конце урока.</span><span class="l-lv">Speaking Club radās no vienkāršas domas: daudzi gadiem mācās angļu valodu skolā un lietotnēs, bet tā arī nesāk runāt. Mēs izveidojām vietu, kur saruna ir galvenais, nevis bonuss nodarbības beigās.</span><span class="l-en">Speaking Club started from a simple idea: many people study English for years at school and in apps but never start speaking it. We built a place where conversation is the main thing, not a bonus at the end of the lesson.</span></p>
+          <p><span class="l-ru">Занятия проходят офлайн в центре Риги, в небольших группах. Мы играем, обсуждаем, спорим, выходим в город и устраиваем встречи клуба. Английский становится языком общения, а не предметом.</span><span class="l-lv">Nodarbības notiek klātienē Rīgas centrā, nelielās grupās. Mēs spēlējam, diskutējam, ejam pastaigās pa pilsētu un rīkojam kluba tikšanās. Angļu valoda kļūst par saziņas valodu, nevis mācību priekšmetu.</span><span class="l-en">Lessons take place in person in central Riga, in small groups. We play, discuss, debate, go out into the city and host club meetups. English becomes a language for talking, not a school subject.</span></p>
+          <div class="quote"><span class="l-ru">«Многие родители спрашивают, почему ребёнок учит английский, но не говорит. Ответ простой: ему негде говорить. У нас есть где.»</span><span class="l-lv">“Daudzi vecāki jautā, kāpēc bērns mācās angļu valodu, bet nerunā. Atbilde ir vienkārša: viņam nav kur runāt. Pie mums ir.”</span><span class="l-en">“Many parents ask why their child learns English but doesn't speak it. The answer is simple: there's nowhere to speak. With us, there is.”</span></div>
+          <p style="font-size:14px"><span class="ph">Цитату заменить на настоящие слова основателя</span></p>
+        </div>
+        <div class="values">
+          <div class="val"><div class="ic" style="background:var(--yellow)">💬</div><div><h3><span class="l-ru">Говорим с первого занятия</span><span class="l-lv">Runājam jau no pirmās nodarbības</span><span class="l-en">Speaking from lesson one</span></h3><p><span class="l-ru">Большую часть урока говорят ученики, а не преподаватель.</span><span class="l-lv">Lielāko nodarbības daļu runā skolēni, nevis skolotājs.</span><span class="l-en">Students do most of the talking, not the teacher.</span></p></div></div>
+          <div class="val"><div class="ic" style="background:var(--sky)">🎲</div><div><h3><span class="l-ru">Учимся через игру</span><span class="l-lv">Mācāmies spēlējot</span><span class="l-en">Learning through play</span></h3><p><span class="l-ru">Карточки, ролевые игры, квесты и командные задания для любого возраста.</span><span class="l-lv">Kartītes, lomu spēles, kvesti un komandu uzdevumi jebkuram vecumam.</span><span class="l-en">Cards, role-play, quests and team tasks for every age.</span></p></div></div>
+          <div class="val"><div class="ic" style="background:var(--green)">🫶</div><div><h3><span class="l-ru">Без страха ошибки</span><span class="l-lv">Bez bailēm kļūdīties</span><span class="l-en">No fear of mistakes</span></h3><p><span class="l-ru">Ошибки — нормальная часть обучения. Поправляем мягко и по делу.</span><span class="l-lv">Kļūdas ir normāla mācību daļa. Labojam saudzīgi un pēc būtības.</span><span class="l-en">Mistakes are a normal part of learning. We correct gently and to the point.</span></p></div></div>
+          <div class="val"><div class="ic" style="background:#ffd9d6">👥</div><div><h3><span class="l-ru">Маленькие группы</span><span class="l-lv">Mazas grupas</span><span class="l-en">Small groups</span></h3><p><span class="l-ru">До 8 человек, чтобы каждый был услышан.</span><span class="l-lv">Līdz 8 cilvēkiem, lai katrs tiktu sadzirdēts.</span><span class="l-en">Up to 8 people, so everyone gets heard.</span></p></div></div>
+        </div>
+      </div>
+      <div class="numbers">
+        <div><b><span class="ph">20XX</span></b><span><span class="l-ru">год основания</span><span class="l-lv">dibināšanas gads</span><span class="l-en">founded</span></span></div>
+        <div><b><span class="ph">000+</span></b><span><span class="l-ru">учеников прошли через клуб</span><span class="l-lv">skolēnu jau bijuši klubā</span><span class="l-en">students so far</span></span></div>
+        <div><b>5</b><span><span class="l-ru">направлений: дети, kids, teens, взрослые, IELTS</span><span class="l-lv">virzieni: bērni, kids, teens, pieaugušie, IELTS</span><span class="l-en">programmes: children, kids, teens, adults, IELTS</span></span></div>
+        <div><b>8</b><span><span class="l-ru">максимум человек в группе</span><span class="l-lv">maksimālais cilvēku skaits grupā</span><span class="l-en">max students per group</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUPS -->
+  <section id="groups">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag"><span class="l-ru">Группы</span><span class="l-lv">Grupas</span><span class="l-en">Groups</span></span><h2 style="margin-top:12px"><span class="l-ru">Найдите свою группу по возрасту</span><span class="l-lv">Atrodiet savu grupu pēc vecuma</span><span class="l-en">Find your group by age</span></h2></div>
+        <p><span class="l-ru">Группы собраны по возрасту и уровню, чтобы каждому было интересно и комфортно говорить.</span><span class="l-lv">Grupas veidotas pēc vecuma un līmeņa, lai katram būtu interesanti un ērti runāt.</span><span class="l-en">Groups are formed by age and level, so everyone feels comfortable speaking.</span></p>
+      </div>
+      <div class="groups">
+        <article class="g kids6">
+          <span class="age"><span class="l-ru">6–8 лет</span><span class="l-lv">6–8 gadi</span><span class="l-en">ages 6–8</span></span>
+          <h3><span class="l-ru">Дети</span><span class="l-lv">Bērni</span><span class="l-en">Little ones</span></h3>
+          <p><span class="l-ru">Первые слова и фразы через игры, карточки и песни. Ребёнок привыкает к английскому без стресса и оценок.</span><span class="l-lv">Pirmie vārdi un frāzes caur spēlēm, kartītēm un dziesmām. Bērns pierod pie angļu valodas bez stresa un atzīmēm.</span><span class="l-en">First words and phrases through games, cards and songs. Kids get used to English without stress or grades.</span></p>
+          <div class="more"><span>110 € / <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></span><span>→</span></div>
+        </article>
+        <article class="g kids">
+          <span class="age"><span class="l-ru">9–12 лет</span><span class="l-lv">9–12 gadi</span><span class="l-en">ages 9–12</span></span>
+          <h3>Kids</h3>
+          <p><span class="l-ru">Учимся строить фразы и не бояться говорить. Грамматика — по ходу, в играх и мини-проектах.</span><span class="l-lv">Mācāmies veidot teikumus un nebaidīties runāt. Gramatika — pa ceļam, spēlēs un mini projektos.</span><span class="l-en">Building sentences and losing the fear of speaking. Grammar comes along the way, through games and mini projects.</span></p>
+          <div class="more"><span>110 € / <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></span><span>→</span></div>
+        </article>
+        <article class="g teens">
+          <span class="age"><span class="l-ru">13–17 лет</span><span class="l-lv">13–17 gadi</span><span class="l-en">ages 13–17</span></span>
+          <h3>Teens</h3>
+          <p><span class="l-ru">Обсуждаем то, что интересно подросткам, и подтягиваем школьную программу между делом.</span><span class="l-lv">Apspriežam to, kas interesē pusaudžus, un starp citu uzlabojam skolas zināšanas.</span><span class="l-en">We talk about what teens care about and catch up on school English along the way.</span></p>
+          <div class="more"><span>110 € / <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></span><span>→</span></div>
+        </article>
+        <article class="g adults">
+          <span class="age">18+</span>
+          <h3><span class="l-ru">Взрослые</span><span class="l-lv">Pieaugušie</span><span class="l-en">Adults</span></h3>
+          <p><span class="l-ru">Для тех, кто «всё понимает, но не говорит». Разговорная практика, живые темы, уверенность в речи.</span><span class="l-lv">Tiem, kas «visu saprot, bet nerunā». Sarunvalodas prakse, dzīvas tēmas, pārliecība runājot.</span><span class="l-en">For those who “understand everything but don't speak”. Conversation practice, real topics, confidence.</span></p>
+          <div class="more"><span>110 € / <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></span><span>→</span></div>
+        </article>
+      </div>
+      <div class="ielts">
+        <div>
+          <span class="tag" style="color:var(--yellow)"><span class="l-ru">Отдельная программа</span><span class="l-lv">Atsevišķa programma</span><span class="l-en">Separate programme</span></span>
+          <h3 style="margin-top:8px"><span class="l-ru">Группа IELTS</span><span class="l-lv">IELTS grupa</span><span class="l-en">IELTS group</span></h3>
+          <p><span class="l-ru">Подготовка к экзамену: все четыре части, стратегия и пробные задания.</span><span class="l-lv">Gatavošanās eksāmenam: visas četras daļas, stratēģija un izmēģinājuma uzdevumi.</span><span class="l-en">Exam prep: all four parts, strategy and practice tests.</span></p>
+        </div>
+        <div class="price">175 € <small>/ <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach" class="approach">
+    <div class="wrap ap-grid">
+      <div class="ap-text">
+        <span class="tag"><span class="l-ru">Наш подход</span><span class="l-lv">Mūsu pieeja</span><span class="l-en">Our approach</span></span>
+        <h2 style="font-size:clamp(32px,4.4vw,52px);margin-top:12px"><span class="l-ru">Говорить — это навык. Его тренируют, а не читают о нём.</span><span class="l-lv">Runāšana ir prasme. To trenē, nevis par to lasa.</span><span class="l-en">Speaking is a skill. You train it, you don't read about it.</span></h2>
+        <p><span class="l-ru">На занятиях ученики играют, спорят, обсуждают и решают задачи на английском. Преподаватель направляет и поправляет, а основное время говорят ученики.</span><span class="l-lv">Nodarbībās skolēni spēlē, diskutē un risina uzdevumus angļu valodā. Skolotājs vada un labo, bet lielāko laiku runā skolēni.</span><span class="l-en">In class, students play, debate, discuss and solve tasks in English. The teacher guides and corrects, while students do most of the talking.</span></p>
+        <div class="feat">
+          <div><b><span class="l-ru">до 8</span><span class="l-lv">līdz 8</span><span class="l-en">≤ 8</span></b><span><span class="l-ru">учеников — каждый успевает высказаться</span><span class="l-lv">skolēni — katrs paspēj izteikties</span><span class="l-en">students — everyone gets a say</span></span></div>
+          <div><b>60</b><span><span class="l-ru">минут живой практики</span><span class="l-lv">minūtes dzīvas prakses</span><span class="l-en">minutes of live practice</span></span></div>
+          <div><b>2</b><span><span class="l-ru">занятия в неделю — стабильный ритм</span><span class="l-lv">nodarbības nedēļā — stabils ritms</span><span class="l-en">lessons a week — a steady rhythm</span></span></div>
+          <div><b>0 €</b><span><span class="l-ru">за первые два занятия</span><span class="l-lv">par pirmajām divām nodarbībām</span><span class="l-en">for the first two lessons</span></span></div>
+        </div>
+      </div>
+      <div class="vs">
+        <h3 style="font-size:22px;margin-bottom:8px"><span class="l-ru">Вместо приложений — живой разговор</span><span class="l-lv">Lietotņu vietā — dzīva saruna</span><span class="l-en">Real conversation instead of apps</span></h3>
+        <div class="vs-row"><div class="no"><span class="l-ru">Переводчик в телефоне</span><span class="l-lv">Tulkotājs telefonā</span><span class="l-en">Translator on your phone</span></div><div class="arr">→</div><div class="yes"><span class="l-ru">Сам формулируешь мысль</span><span class="l-lv">Pats formulē domu</span><span class="l-en">You put it into words yourself</span></div></div>
+        <div class="vs-row"><div class="no"><span class="l-ru">Серии в приложении</span><span class="l-lv">Sērijas lietotnē</span><span class="l-en">Streaks in an app</span></div><div class="arr">→</div><div class="yes"><span class="l-ru">Регулярная практика в группе</span><span class="l-lv">Regulāra prakse grupā</span><span class="l-en">Regular practice in a group</span></div></div>
+        <div class="vs-row"><div class="no"><span class="l-ru">Чат с ИИ</span><span class="l-lv">Čats ar MI</span><span class="l-en">Chatting with AI</span></div><div class="arr">→</div><div class="yes"><span class="l-ru">Разговор с живыми людьми</span><span class="l-lv">Saruna ar dzīviem cilvēkiem</span><span class="l-en">Talking with real people</span></div></div>
+        <div class="vs-row"><div class="no"><span class="l-ru">Зубрёжка правил</span><span class="l-lv">Likumu kalšana</span><span class="l-en">Memorising rules</span></div><div class="arr">→</div><div class="yes"><span class="l-ru">Грамматика через игру</span><span class="l-lv">Gramatika spēlējot</span><span class="l-en">Grammar through games</span></div></div>
+        <div class="vs-row"><div class="no"><span class="l-ru">Страх ошибиться</span><span class="l-lv">Bailes kļūdīties</span><span class="l-en">Fear of mistakes</span></div><div class="arr">→</div><div class="yes"><span class="l-ru">Дружелюбная атмосфера</span><span class="l-lv">Draudzīga atmosfēra</span><span class="l-en">A friendly atmosphere</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTENSIVE -->
+  <section>
+    <div class="wrap">
+      <div class="intensive">
+        <div class="int-l">
+          <span class="tag"><span class="l-ru">Интенсив</span><span class="l-lv">Intensīvais kurss</span><span class="l-en">Intensive</span></span>
+          <h2><span class="l-ru">Английский интенсив для детей и подростков</span><span class="l-lv">Angļu valodas intensīvais kurss bērniem un pusaudžiem</span><span class="l-en">English intensive for kids and teens</span></h2>
+          <div class="chip">Present Simple + Present Continuous</div>
+          <ul>
+            <li><span class="l-ru">Два ключевых времени для школы и разговорной речи</span><span class="l-lv">Divi galvenie laiki skolai un sarunvalodai</span><span class="l-en">Two key tenses for school and everyday speech</span></li>
+            <li><span class="l-ru">Объяснение, практика и игры за одну встречу</span><span class="l-lv">Skaidrojums, prakse un spēles vienā tikšanās reizē</span><span class="l-en">Explanation, practice and games in one session</span></li>
+            <li><span class="l-ru">Помогает закрыть пробел перед контрольной</span><span class="l-lv">Palīdz aizpildīt robus pirms kontroldarba</span><span class="l-en">Helps close gaps before a test</span></li>
+          </ul>
+          <a class="btn btn-main" href="#contacts"><span class="l-ru">Узнать дату</span><span class="l-lv">Uzzināt datumu</span><span class="l-en">Ask about dates</span></a>
+        </div>
+        <div class="int-r">
+          <div class="big"><span class="l-ru">3 ч</span><span class="l-lv">3 h</span><span class="l-en">3 h</span></div>
+          <p><span class="l-ru">Воркшоп в формате одной встречи.</span><span class="l-lv">Darbnīca vienas tikšanās formātā.</span><span class="l-en">A single-session workshop.</span> <span class="ph">Дата и стоимость — уточнить</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag"><span class="l-ru">Жизнь клуба</span><span class="l-lv">Kluba dzīve</span><span class="l-en">Club life</span></span><h2 style="margin-top:12px"><span class="l-ru">Английский за пределами класса</span><span class="l-lv">Angļu valoda ārpus klases</span><span class="l-en">English beyond the classroom</span></h2></div>
+        <p><span class="l-ru">Кроме уроков — встречи, игры и выходы в город.</span><span class="l-lv">Papildus nodarbībām — tikšanās, spēles un izgājieni pilsētā.</span><span class="l-en">Beyond lessons: meetups, games and trips around the city.</span></p>
+      </div>
+      <div class="gallery">
+        <div class="photo w2 h2">[ <span class="l-ru">фото: выход в город с подростками</span><span class="l-lv">foto: izgājiens ar pusaudžiem</span><span class="l-en">photo: city trip with teens</span> ]</div>
+        <div class="photo">[ <span class="l-ru">фото: игра</span><span class="l-lv">foto: spēle</span><span class="l-en">photo: game</span> ]</div>
+        <div class="photo">[ <span class="l-ru">фото: дети на площадке</span><span class="l-lv">foto: bērni laukumā</span><span class="l-en">photo: kids outdoors</span> ]</div>
+        <div class="photo w2">[ <span class="l-ru">фото: занятие взрослых</span><span class="l-lv">foto: pieaugušo nodarbība</span><span class="l-en">photo: adults lesson</span> ]</div>
+      </div>
+      <div class="events">
+        <span>🎲 <span class="l-ru">Игровые вечера</span><span class="l-lv">Spēļu vakari</span><span class="l-en">Game nights</span></span><span>🏙 <span class="l-ru">Выходы в город</span><span class="l-lv">Izgājieni pilsētā</span><span class="l-en">City trips</span></span><span>📚 <span class="l-ru">Интенсивы и воркшопы</span><span class="l-lv">Intensīvie kursi un darbnīcas</span><span class="l-en">Intensives & workshops</span></span><span>🎉 <span class="l-ru">Праздники</span><span class="l-lv">Svētki</span><span class="l-en">Holiday parties</span></span>
+      </div>
+      <p style="margin-top:12px;font-size:14px;color:var(--muted)"><span class="ph">Оставить только те форматы, которые клуб правда проводит</span></p>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag"><span class="l-ru">Стоимость</span><span class="l-lv">Cenas</span><span class="l-en">Pricing</span></span><h2 style="margin-top:12px"><span class="l-ru">Простые цены, без скрытых платежей</span><span class="l-lv">Vienkāršas cenas bez slēptiem maksājumiem</span><span class="l-en">Simple prices, no hidden fees</span></h2></div>
+        <p><span class="l-ru">Абонемент на месяц. Первые два занятия бесплатно, чтобы попробовать без обязательств.</span><span class="l-lv">Abonements uz mēnesi. Pirmās divas nodarbības bez maksas, lai varētu izmēģināt bez saistībām.</span><span class="l-en">Monthly membership. The first two lessons are free, so you can try with no commitment.</span></p>
+      </div>
+      <div class="prices">
+        <div class="pc">
+          <h3><span class="l-ru">Разовое посещение</span><span class="l-lv">Vienreizējs apmeklējums</span><span class="l-en">Single visit</span></h3>
+          <p style="opacity:.7"><span class="l-ru">Прийти на одно занятие</span><span class="l-lv">Apmeklēt vienu nodarbību</span><span class="l-en">Drop in for one lesson</span></p>
+          <div class="sum">15 € <small>/ <span class="l-ru">занятие</span><span class="l-lv">nodarbība</span><span class="l-en">lesson</span></small></div>
+          <ul><li><span class="l-ru">1 занятие, 60 минут</span><span class="l-lv">1 nodarbība, 60 minūtes</span><span class="l-en">1 lesson, 60 minutes</span></li><li><span class="l-ru">Любая группа по возрасту</span><span class="l-lv">Jebkura vecuma grupa</span><span class="l-en">Any age group</span></li></ul>
+          <a class="btn btn-ghost" href="#contacts"><span class="l-ru">Записаться</span><span class="l-lv">Pieteikties</span><span class="l-en">Sign up</span></a>
+        </div>
+        <div class="pc hot">
+          <h3><span class="l-ru">Абонемент</span><span class="l-lv">Abonements</span><span class="l-en">Membership</span></h3>
+          <p style="opacity:.8"><span class="l-ru">Дети, подростки, взрослые</span><span class="l-lv">Bērni, pusaudži, pieaugušie</span><span class="l-en">Kids, teens, adults</span></p>
+          <div class="sum">110 € <small>/ <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></small></div>
+          <ul><li><span class="l-ru">2 занятия в неделю по 1 часу</span><span class="l-lv">2 nodarbības nedēļā pa 1 stundai</span><span class="l-en">2 one-hour lessons a week</span></li><li><span class="l-ru">Группа до 8 человек</span><span class="l-lv">Grupā līdz 8 cilvēkiem</span><span class="l-en">Groups of up to 8</span></li><li><span class="l-ru">Первые 2 занятия бесплатно</span><span class="l-lv">Pirmās 2 nodarbības bez maksas</span><span class="l-en">First 2 lessons free</span></li></ul>
+          <a class="btn" href="#contacts"><span class="l-ru">Начать бесплатно</span><span class="l-lv">Sākt bez maksas</span><span class="l-en">Start for free</span></a>
+        </div>
+        <div class="pc">
+          <h3>IELTS</h3>
+          <p style="opacity:.7"><span class="l-ru">Подготовка к международному экзамену</span><span class="l-lv">Gatavošanās starptautiskajam eksāmenam</span><span class="l-en">International exam prep</span></p>
+          <div class="sum">175 € <small>/ <span class="l-ru">мес</span><span class="l-lv">mēn.</span><span class="l-en">month</span></small></div>
+          <ul><li><span class="l-ru">Все части экзамена</span><span class="l-lv">Visas eksāmena daļas</span><span class="l-en">All parts of the exam</span></li><li><span class="l-ru">Стратегии и пробные задания</span><span class="l-lv">Stratēģijas un izmēģinājuma uzdevumi</span><span class="l-en">Strategies and practice tests</span></li></ul>
+          <a class="btn btn-ghost" href="#contacts"><span class="l-ru">Записаться</span><span class="l-lv">Pieteikties</span><span class="l-en">Sign up</span></a>
+        </div>
+      </div>
+      <p class="note">🎁 <span class="l-ru">Первые 2 занятия — бесплатно</span><span class="l-lv">Pirmās 2 nodarbības — bez maksas</span><span class="l-en">First 2 lessons free</span></p>
+    </div>
+  </section>
+
+  <!-- SCHEDULE (info only) -->
+  <section id="schedule" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag"><span class="l-ru">Расписание</span><span class="l-lv">Grafiks</span><span class="l-en">Schedule</span></span><h2 style="margin-top:12px"><span class="l-ru">Когда проходят занятия</span><span class="l-lv">Kad notiek nodarbības</span><span class="l-en">When classes run</span></h2></div>
+        <p><span class="l-ru">Чтобы записаться или узнать о свободных местах, напишите нам.</span><span class="l-lv">Lai pieteiktos vai uzzinātu par brīvajām vietām, rakstiet mums.</span><span class="l-en">To sign up or check available spots, just message us.</span></p>
+      </div>
+      <div class="sched-wrap">
+      <table class="sched">
+        <thead><tr><th><span class="l-ru">Группа</span><span class="l-lv">Grupa</span><span class="l-en">Group</span></th><th><span class="l-ru">Дни</span><span class="l-lv">Dienas</span><span class="l-en">Days</span></th><th><span class="l-ru">Время</span><span class="l-lv">Laiks</span><span class="l-en">Time</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:#ffd9d6"></span><span class="l-ru">Дети 6–8</span><span class="l-lv">Bērni 6–8</span><span class="l-en">Little ones 6–8</span></td><td><span class="l-ru">Пн, Ср</span><span class="l-lv">P, T</span><span class="l-en">Mon, Wed</span></td><td>16:00–17:00</td></tr>
+          <tr><td><span class="dot" style="background:var(--sky)"></span>Kids 9–12</td><td><span class="l-ru">Вт, Чт</span><span class="l-lv">O, C</span><span class="l-en">Tue, Thu</span></td><td>16:30–17:30</td></tr>
+          <tr><td><span class="dot" style="background:var(--yellow)"></span>Teens 13–17</td><td><span class="l-ru">Пн, Ср</span><span class="l-lv">P, T</span><span class="l-en">Mon, Wed</span></td><td>17:30–18:30</td></tr>
+          <tr><td><span class="dot" style="background:var(--green)"></span><span class="l-ru">Взрослые</span><span class="l-lv">Pieaugušie</span><span class="l-en">Adults</span></td><td><span class="l-ru">Вт, Чт</span><span class="l-lv">O, C</span><span class="l-en">Tue, Thu</span></td><td>19:00–20:00</td></tr>
+          <tr><td><span class="dot" style="background:var(--blue)"></span>IELTS</td><td><span class="l-ru">Сб</span><span class="l-lv">S</span><span class="l-en">Sat</span></td><td>10:00–11:30</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:14px;font-size:14px"><span class="ph">Дни и время — пример, заменить реальным расписанием</span></p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="tag"><span class="l-ru">Как попасть на занятия</span><span class="l-lv">Kā pieteikties</span><span class="l-en">How to join</span></span><h2 style="margin-top:12px"><span class="l-ru">Три шага — и вы в группе</span><span class="l-lv">Trīs soļi — un jūs esat grupā</span><span class="l-en">Three steps and you're in</span></h2></div></div>
+      <div class="steps">
+        <div class="st"><h3><span class="l-ru">Напишите нам</span><span class="l-lv">Uzrakstiet mums</span><span class="l-en">Message us</span></h3><p><span class="l-ru">В Direct в Instagram, в WhatsApp или через анкету.</span><span class="l-lv">Instagram Direct, WhatsApp vai caur anketu.</span><span class="l-en">Via Instagram Direct, WhatsApp or the sign-up form.</span></p></div>
+        <div class="st"><h3><span class="l-ru">Выберите группу</span><span class="l-lv">Izvēlieties grupu</span><span class="l-en">Pick a group</span></h3><p><span class="l-ru">Подскажем группу по возрасту и уровню и подберём удобное время.</span><span class="l-lv">Ieteiksim grupu pēc vecuma un līmeņa un atradīsim ērtu laiku.</span><span class="l-en">We'll suggest a group by age and level and find a time that suits you.</span></p></div>
+        <div class="st"><h3><span class="l-ru">Приходите на занятие</span><span class="l-lv">Nāciet uz nodarbību</span><span class="l-en">Come to class</span></h3><p><span class="l-ru">Первые два занятия бесплатно. Просто приходите и говорите.</span><span class="l-lv">Pirmās divas nodarbības bez maksas. Vienkārši nāciet un runājiet.</span><span class="l-en">The first two lessons are free. Just come and talk.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER -->
+  <section class="approach">
+    <div class="wrap teacher">
+      <div class="t-photo">[ <span class="l-ru">фото преподавателя</span><span class="l-lv">skolotāja foto</span><span class="l-en">teacher photo</span> ]</div>
+      <div>
+        <span class="tag"><span class="l-ru">Давайте знакомиться</span><span class="l-lv">Iepazīsimies</span><span class="l-en">Nice to meet you</span></span>
+        <h2><span class="ph">Имя преподавателя</span></h2>
+        <p><span class="l-ru">Основатель Speaking Club.</span><span class="l-lv">Speaking Club dibinātājs.</span><span class="l-en">Founder of Speaking Club.</span> <span class="ph">Пара предложений об опыте: сколько лет преподаёт, где учился, сертификаты.</span></p>
+        <p><span class="l-ru">Speaking Club задуман как место, где английский — не школьный предмет, а язык, на котором общаются, играют и спорят.</span><span class="l-lv">Speaking Club ir iecerēts kā vieta, kur angļu valoda nav skolas priekšmets, bet valoda, kurā sarunājas, spēlē un diskutē.</span><span class="l-en">Speaking Club is meant to be a place where English isn't a school subject but a language people chat, play and argue in.</span></p>
+        <a class="btn btn-ghost" href="https://instagram.com/speakingclub.lv" target="_blank" rel="noopener">@speakingclub.lv</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag"><span class="l-ru">Отзывы</span><span class="l-lv">Atsauksmes</span><span class="l-en">Reviews</span></span><h2 style="margin-top:12px"><span class="l-ru">Что говорят ученики и родители</span><span class="l-lv">Ko saka skolēni un vecāki</span><span class="l-en">What students and parents say</span></h2></div>
+        <p><span class="ph">Сюда — настоящие отзывы с разрешения авторов</span></p>
+      </div>
+      <div class="reviews">
+        <div class="rv"><div class="stars">★★★★★</div><p><span class="ph">Отзыв родителя ученика детской группы</span></p><div class="who"><div class="av"></div><span class="l-ru">Имя, мама ученика</span><span class="l-lv">Vārds, skolēna mamma</span><span class="l-en">Name, parent</span></div></div>
+        <div class="rv"><div class="stars">★★★★★</div><p><span class="ph">Отзыв подростка или его родителя</span></p><div class="who"><div class="av"></div><span class="l-ru">Имя, группа Teens</span><span class="l-lv">Vārds, Teens grupa</span><span class="l-en">Name, Teens group</span></div></div>
+        <div class="rv"><div class="stars">★★★★★</div><p><span class="ph">Отзыв взрослого ученика</span></p><div class="who"><div class="av"></div><span class="l-ru">Имя, группа Взрослые</span><span class="l-lv">Vārds, pieaugušo grupa</span><span class="l-en">Name, Adults group</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="tag"><span class="l-ru">Вопросы</span><span class="l-lv">Jautājumi</span><span class="l-en">FAQ</span></span><h2 style="margin-top:12px"><span class="l-ru">Что чаще всего спрашивают</span><span class="l-lv">Ko jautā visbiežāk</span><span class="l-en">Frequently asked questions</span></h2></div></div>
+      <div class="faq">
+        <details open><summary><span class="l-ru">Сколько стоят занятия?</span><span class="l-lv">Cik maksā nodarbības?</span><span class="l-en">How much are the lessons?</span></summary><p><span class="l-ru">Абонемент — 110 € в месяц за 2 занятия в неделю. Группа IELTS — 175 € в месяц. Разовое посещение — 15 €.</span><span class="l-lv">Abonements — 110 € mēnesī par 2 nodarbībām nedēļā. IELTS grupa — 175 € mēnesī. Vienreizējs apmeklējums — 15 €.</span><span class="l-en">Membership is €110 a month for 2 lessons a week. The IELTS group is €175 a month. A single visit is €15.</span></p></details>
+        <details><summary><span class="l-ru">Можно сначала попробовать?</span><span class="l-lv">Vai var vispirms izmēģināt?</span><span class="l-en">Can I try first?</span></summary><p><span class="l-ru">Да, первые два занятия бесплатные. После них вы решаете, продолжать или нет.</span><span class="l-lv">Jā, pirmās divas nodarbības ir bez maksas. Pēc tam jūs izlemjat, vai turpināt.</span><span class="l-en">Yes, the first two lessons are free. After that, you decide whether to continue.</span></p></details>
+        <details><summary><span class="l-ru">Сколько человек в группе?</span><span class="l-lv">Cik cilvēku ir grupā?</span><span class="l-en">How big are the groups?</span></summary><p><span class="l-ru">До 8 учеников, чтобы у каждого было время говорить.</span><span class="l-lv">Līdz 8 skolēniem, lai katram būtu laiks runāt.</span><span class="l-en">Up to 8 students, so everyone has time to speak.</span></p></details>
+        <details><summary><span class="l-ru">Где проходят занятия?</span><span class="l-lv">Kur notiek nodarbības?</span><span class="l-en">Where are the lessons?</span></summary><p><span class="l-ru">Офлайн, в центре Риги.</span><span class="l-lv">Klātienē, Rīgas centrā.</span><span class="l-en">In person, in central Riga.</span> <span class="ph">добавить адрес</span></p></details>
+        <details><summary><span class="l-ru">Ребёнок учит английский в школе, но не говорит. Поможете?</span><span class="l-lv">Bērns mācās angļu valodu skolā, bet nerunā. Vai palīdzēsiet?</span><span class="l-en">My child learns English at school but doesn't speak it. Can you help?</span></summary><p><span class="l-ru">Именно на этом мы и сосредоточены: убираем страх ошибки и даём много разговорной практики в игровой форме.</span><span class="l-lv">Tieši uz to mēs koncentrējamies: noņemam bailes kļūdīties un dodam daudz sarunvalodas prakses rotaļīgā veidā.</span><span class="l-en">That's exactly our focus: we remove the fear of mistakes and give plenty of speaking practice through play.</span></p></details>
+        <details><summary><span class="l-ru">Как записаться?</span><span class="l-lv">Kā pieteikties?</span><span class="l-en">How do I sign up?</span></summary><p><span class="l-ru">Напишите нам в Instagram или WhatsApp, либо заполните анкету. Мы подберём группу и время.</span><span class="l-lv">Rakstiet mums Instagram vai WhatsApp, vai aizpildiet anketu. Mēs atradīsim piemērotu grupu un laiku.</span><span class="l-en">Message us on Instagram or WhatsApp, or fill in the form. We'll find the right group and time.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + CONTACTS -->
+  <section id="contacts" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2><span class="l-ru">Первые 2 занятия — бесплатно</span><span class="l-lv">Pirmās 2 nodarbības — bez maksas</span><span class="l-en">First 2 lessons are free</span></h2>
+        <p><span class="l-ru">Напишите нам — подберём группу и время.</span><span class="l-lv">Uzrakstiet mums — atradīsim grupu un laiku.</span><span class="l-en">Message us and we'll find your group and time.</span></p>
+        <div class="ctas">
+          <a class="btn ig-btn" href="https://ig.me/m/speakingclub.lv" target="_blank" rel="noopener">📷 <span class="l-ru">Написать в Instagram</span><span class="l-lv">Rakstīt Instagram</span><span class="l-en">Message on Instagram</span></a>
+          <a class="btn wa-btn" href="#" title="WhatsApp">💬 WhatsApp</a>
+          <a class="btn btn-main" href="https://forms.gle/szWX2ShNWEjLgsoKA" target="_blank" rel="noopener">📝 <span class="l-ru">Заполнить анкету</span><span class="l-lv">Aizpildīt anketu</span><span class="l-en">Fill in the form</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap contact" style="margin-top:18px">
+      <div class="map"><div class="pin">📍 Speaking Club · <span class="l-ru">Рига, центр</span><span class="l-lv">Rīga, centrs</span><span class="l-en">Riga, centre</span></div></div>
+      <div class="form">
+        <h3><span class="l-ru">Контакты</span><span class="l-lv">Kontakti</span><span class="l-en">Contacts</span></h3>
+        <label><span class="l-ru">Адрес</span><span class="l-lv">Adrese</span><span class="l-en">Address</span></label><p><span class="l-ru">Рига, центр</span><span class="l-lv">Rīga, centrs</span><span class="l-en">Riga, centre</span> · <span class="ph">улица, дом</span></p>
+        <label><span class="l-ru">Телефон / WhatsApp</span><span class="l-lv">Tālrunis / WhatsApp</span><span class="l-en">Phone / WhatsApp</span></label><p><span class="ph">+371 …</span></p>
+        <label>Instagram</label><p><a href="https://instagram.com/speakingclub.lv" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">@speakingclub.lv</a></p>
+        <label><span class="l-ru">Часы работы</span><span class="l-lv">Darba laiks</span><span class="l-en">Opening hours</span></label><p><span class="ph">Пн–Сб, часы уточнить</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="float">
+  <a class="wa" href="#" title="WhatsApp">💬</a>
+  <a class="ig" href="https://ig.me/m/speakingclub.lv" target="_blank" rel="noopener" title="Instagram">📷</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="col">
+        <a href="#" class="logo" style="margin-bottom:10px">Speaking Club</a>
+        <p style="color:var(--muted);max-width:280px"><span class="l-ru">Английский для детей, подростков и взрослых в Риге.</span><span class="l-lv">Angļu valoda bērniem, pusaudžiem un pieaugušajiem Rīgā.</span><span class="l-en">English for kids, teens and adults in Riga.</span></p>
+      </div>
+      <div class="col"><b><span class="l-ru">Адрес</span><span class="l-lv">Adrese</span><span class="l-en">Address</span></b><span class="l-ru">Рига, центр</span><span class="l-lv">Rīga, centrs</span><span class="l-en">Riga, centre</span><br><span class="ph">улица, дом</span></div>
+      <div class="col"><b><span class="l-ru">Связь</span><span class="l-lv">Saziņa</span><span class="l-en">Contact</span></b><a href="https://instagram.com/speakingclub.lv" target="_blank" rel="noopener">Instagram @speakingclub.lv</a><br><span class="ph">телефон / WhatsApp</span></div>
+      <div class="col"><b><span class="l-ru">Запись</span><span class="l-lv">Pieteikšanās</span><span class="l-en">Sign up</span></b><a href="https://forms.gle/szWX2ShNWEjLgsoKA" target="_blank" rel="noopener"><span class="l-ru">Анкета →</span><span class="l-lv">Anketa →</span><span class="l-en">Form →</span></a></div>
+    </div>
+    <p class="copy">© 2026 Speaking Club · <a href="#"><span class="l-ru">Политика конфиденциальности</span><span class="l-lv">Privātuma politika</span><span class="l-en">Privacy policy</span></a> · <span class="ph">реквизиты компании</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var TITLES={ru:'Speaking Club — английский в Риге',lv:'Speaking Club — angļu valoda Rīgā',en:'Speaking Club — English in Riga'};
+  function set(l){
+    document.documentElement.className=l; document.documentElement.lang=l; document.title=TITLES[l];
+    document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    try{localStorage.setItem('sc-lang',l)}catch(e){}
+  }
+  document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+  var l=null; try{l=localStorage.getItem('sc-lang')}catch(e){}
+  var q=(location.search.match(/lang=(ru|lv|en)/)||[])[1];
+  set(q||l||'ru');
+})();
+</script>
+</body>
+</html>
